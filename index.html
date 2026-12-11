@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>30-Day Journey</title>
+<style>
+body{margin:0;background:#0f2a24;color:#f3efe2;font:16px -apple-system,system-ui,sans-serif;padding-bottom:84px}
+#top{padding:16px;text-align:center;background:linear-gradient(#17382f,#0f2a24)}
+#top h1{margin:0;font-size:18px;color:#e8c872}
+#top small{color:#a9c0b6}
+.stats{display:flex;gap:8px;margin-top:10px}
+.stats div{flex:1;background:#17382f;border-radius:12px;padding:8px 4px;font-size:12px;color:#a9c0b6}
+.stats b{display:block;font-size:15px;color:#f3efe2}
+main{padding:0 12px}
+.card{background:#17382f;border-radius:14px;padding:12px;margin:10px 0}
+.card small{color:#a9c0b6}
+.dn{display:flex;align-items:center;justify-content:space-between;text-align:center;margin-top:10px}
+.dn button{background:#17382f;color:#e8c872;border:0;border-radius:12px;width:48px;height:48px;font-size:24px}
+.dn button:disabled{opacity:.3}
+.row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #ffffff12;cursor:pointer}
+.row:last-child{border:0}
+.bx{width:26px;height:26px;border:2px solid #a9c0b6;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#0f2a24;font-weight:700;flex:none}
+.row.on .bx{background:#5fd08a;border-color:#5fd08a}
+.row.on{color:#a9c0b6}
+textarea,input{width:100%;box-sizing:border-box;background:#17382f;color:#f3efe2;border:1px solid #ffffff22;border-radius:12px;padding:10px;font:inherit;margin-top:6px}
+textarea{min-height:90px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cell{background:#17382f;border-radius:12px;padding:10px 0;text-align:center;font-weight:600}
+.cell small{display:block;font-size:11px;color:#a9c0b6;min-height:14px}
+.cell.part{background:#2c5a4b}.cell.ok{background:#3a7d5f}
+.cell.gold{background:#e8c872;color:#0f2a24}.cell.gold small{color:#0f2a24}
+.cell.now{outline:2px solid #e8c872}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b1f1a;border-top:1px solid #ffffff18;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:#a9c0b6;padding:12px 0;font-size:12px}
+nav button.on{color:#e8c872}
+details{background:#17382f;border-radius:14px;margin:10px 0;padding:12px}
+summary{font-weight:600;color:#e8c872}
+.d{padding:8px 0;border-top:1px solid #ffffff12;margin-top:8px}
+.d i{color:#a9c0b6}
+.ar{font-size:22px;direction:rtl;text-align:right}
+.bar{height:10px;background:#0b1f1a;border-radius:6px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:#e8c872}
+.ms{padding:8px 0;opacity:.55}.ms.un{opacity:1}
+button.b{background:#e8c872;color:#0f2a24;border:0;border-radius:12px;padding:10px 14px;font-weight:600;margin:4px 4px 0 0}
+</style></head><body>
+<div id="top"></div><main id="main"></main>
+<nav>
+<button class="tab" data-a="tab" data-v="today">📅<br>Today</button>
+<button class="tab" data-a="tab" data-v="map">🗺️<br>Journey</button>
+<button class="tab" data-a="tab" data-v="score">🏆<br>Score</button>
+<button class="tab" data-a="tab" data-v="duas">🤲<br>Duas</button>
+</nav>
+<script>
+const START=new Date(2026,11,11);
+const FOCUS=["Renew your intention (niyyah)","Pray all 5 on time","Khushu': slow, present prayer","Gratitude: write 10 blessings","Sincere tawbah (repentance)","Read a page with its meaning","Sabr (patience)","Send salawat on the Prophet ﷺ","Guard your tongue","Night prayer (tahajjud/witr)","Honor parents/family","Sadaqah: give something","Lower your gaze, cut harmful content","Tawakkul (trust in Allah)","Make dua for others","Learn 5 names of Allah","Forgive someone","Sunnah prayers (rawatib)","Seek knowledge (15 min)","Duha prayer","Help someone in secret","Fresh start: review and renew","Kindness to neighbors","Tasbih after every prayer","Contentment (qana'ah)","Humility: no pride","Learn the Seerah","Dua for the whole Ummah","Gratitude and ask for steadfastness","Reflect and commit to continue"];
+const CORE=["🕌 Fajr","🕌 Dhuhr","🕌 Asr","🕌 Maghrib","🕌 Isha","📖 Quran","🌅 Morning/evening adhkar","📿 Dhikr (100x)","🤲 Dua","💫 Istighfar","💝 One good deed","🎯 Today's focus"];
+const MILES=[[3,"🔥 Spark"],[7,"🌟 First Week"],[10,"💪 Double Digits"],[15,"🌓 Halfway"],[21,"🧠 Habit Formed"],[25,"🚀 Final Push"],[30,"👑 Complete"]];
+const LEVELS=[[0,"🌱 Seeker"],[81,"🌿 Striver"],[171,"🌳 Steadfast"],[271,"⭐ Devoted"],[381,"🌙 Muhsin"]];
+const BOSS=["Wk 1: All 5 prayers on time, 5 days in a row","Wk 2: Pray tahajjud at least once","Wk 3: Finish one surah with its meaning","Wk 4: Get 3 Perfect Days","Final: End with a 7-day streak"];
+const DUAS=[
+["📿 Dhikr (anytime)",[
+["سُبْحَانَ اللّٰه","SubhanAllah","Glory be to Allah"],
+["الْحَمْدُ لِلّٰه","Alhamdulillah","All praise is for Allah"],
+["اللّٰهُ أَكْبَر","Allahu Akbar","Allah is the Greatest"],
+["لَا إِلٰهَ إِلَّا اللّٰه","La ilaha illallah","There is no god but Allah"],
+["","SubhanAllahi wa bihamdihi","Glory and praise to Allah (try 100x a day)"],
+["","La hawla wa la quwwata illa billah","There is no power or strength except with Allah"],
+["","Allahumma salli 'ala Muhammad","O Allah, send blessings upon Muhammad ﷺ"]]],
+["🌅 Morning & evening adhkar",[
+["","Ayat al-Kursi (2:255)","Once, morning and evening"],
+["","Surah Al-Ikhlas, Al-Falaq, An-Nas","3 times each"],
+["","Bismillahilladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-Sami'ul-'Alim","In the name of Allah, with whose name nothing on earth or in heaven can harm. (3x)"],
+["","Radeetu billahi Rabban, wa bil-Islami deenan, wa bi-Muhammadin nabiyyan","I am pleased with Allah as Lord, Islam as religion, Muhammad ﷺ as Prophet. (3x)"],
+["","SubhanAllahi wa bihamdihi","100x"]]],
+["🕌 After every prayer",[
+["","Astaghfirullah (3x)","I seek Allah's forgiveness"],
+["","Allahumma antas-Salam wa minkas-Salam, tabarakta ya Dhal-Jalali wal-Ikram","O Allah, You are Peace and from You comes peace. Blessed are You, Owner of majesty and honor"],
+["","SubhanAllah 33x, Alhamdulillah 33x, Allahu Akbar 34x","The classic tasbih"],
+["","Ayat al-Kursi","Once"]]],
+["💫 Istighfar (forgiveness)",[
+["أَسْتَغْفِرُ اللّٰه","Astaghfirullah","I seek forgiveness from Allah"],
+["","Rabbi ighfir li wa tub 'alayya, innaka antat-Tawwabur-Raheem","My Lord, forgive me and accept my repentance. You are the Accepting of repentance, the Merciful"],
+["","Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni","O Allah, You are Pardoning and love to pardon, so pardon me"],
+["","Sayyid al-Istighfar: Allahumma anta Rabbi la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bi ni'matika 'alayya, wa abu'u bidhanbi faghfir li fa innahu la yaghfirudh-dhunuba illa anta","The master of istighfar. Say it morning or evening with full certainty"]]],
+["💛 Powerful duas",[
+["","Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar (2:201)","Our Lord, give us good in this world and the next, and protect us from the Fire"],
+["","Ya Muqallibal-qulub, thabbit qalbi 'ala deenik","O Turner of hearts, keep my heart firm on Your religion"],
+["","Rabbi zidni 'ilma (20:114)","My Lord, increase me in knowledge"],
+["","Allahumma a'inni 'ala dhikrika wa shukrika wa husni 'ibadatik","O Allah, help me remember You, thank You and worship You well"],
+["","Rabbana la tuzigh qulubana ba'da idh hadaytana wa hab lana min ladunka rahmah, innaka antal-Wahhab (3:8)","Our Lord, do not let our hearts deviate after You guided us, and grant us mercy"],
+["","Rabbir-hamhuma kama rabbayani saghira (17:24)","My Lord, have mercy on my parents as they raised me when I was small"]]],
+["🌙 Daily moments",[
+["","Alhamdulillahilladhi ahyana ba'da ma amatana wa ilayhin-nushur","Waking: praise to Allah who gave us life after death, and to Him is the return"],
+["","Bismika Allahumma amutu wa ahya","Sleeping: in Your name, O Allah, I die and I live"],
+["","Bismillah","Before eating. If you forget: Bismillahi awwalahu wa akhirah"],
+["","Alhamdulillahilladhi at'amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah","After eating: praise to Allah who fed me this without any power from me"],
+["","Bismillah, tawakkaltu 'alallah, wa la hawla wa la quwwata illa billah","Leaving home"]]]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function load(){try{return JSON.parse(localStorage.getItem("j30"))||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem("j30",JSON.stringify(S))}catch(e){}}
+function fix(){S.days=S.days||{};S.rew=S.rew||{};S.boss=S.boss||[];S.fr=S.fr||{}}
+let S=load();fix();
+const D=n=>new Date(2026,11,10+n);
+const fmt=d=>d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+function todayNum(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((t-START)/864e5)+1}
+const get=n=>S.days[n]||{c:[],fast:0,fri:[0,0,0],note:""};
+const dk=n=>S.days[n]||(S.days[n]={c:Array(12).fill(0),fast:0,fri:[0,0,0],note:""});
+const core=n=>get(n).c.reduce((a,b)=>a+(b?1:0),0);
+const score=n=>{const d=get(n),c=core(n);return c+(d.fast?2:0)+(d.fri||[]).reduce((a,b)=>a+(b?1:0),0)+(c==12?3:0)};
+const counts=n=>core(n)>=6;
+const total=()=>{let t=0;for(let n=1;n<=30;n++)t+=score(n);return t};
+function streak(){const t=todayNum(),last=Math.min(t,30);let cur=0,best=0,sh=false;
+for(let n=1;n<=last;n++){if(counts(n)){cur++;best=Math.max(best,cur)}else if(n<t){if(!sh)sh=true;else cur=0}}
+return{cur,best,sh}}
+function lvIdx(T){let i=0;LEVELS.forEach((l,k)=>{if(T>=l[0])i=k});return i}
+let tab="today",sel=Math.min(30,Math.max(1,todayNum()));
+const row=(a,i,on,l)=>`<div class="row ${on?"on":""}" data-a="${a}" data-v="${i}"><span class="bx">${on?"✓":""}</span>${l}</div>`;
+function vToday(){
+const d=get(sel),dt=D(sel),g=dt.getDay(),t=todayNum();
+let h=`<div class="dn"><button data-a="day" data-v="${sel-1}" ${sel<=1?"disabled":""}>‹</button><div><b>Day ${sel} of 30</b><br><small>${fmt(dt)}${sel==t?" · Today":""}</small></div><button data-a="day" data-v="${sel+1}" ${sel>=30?"disabled":""}>›</button></div>`;
+if(t<1)h+=`<div class="card">🌙 Your journey begins ${fmt(D(1))}. Bismillah!</div>`;
+h+=`<div class="card">🎯 <b>Focus:</b> ${FOCUS[sel-1]}</div><div class="card">`;
+CORE.forEach((x,i)=>h+=row("chk",i,d.c[i],x));
+h+="</div>";
+if(g==1||g==4)h+=`<div class="card"><small>OPTIONAL · +2 pts</small>${row("fast",0,d.fast,"🌿 Fasting today")}</div>`;
+if(g==5)h+=`<div class="card"><small>JUMU'AH BONUS · +1 each</small>`+["🕋 Jumu'ah prayer","📖 Surah Al-Kahf","💚 Extra salawat"].map((x,i)=>row("fri",i,(d.fri||[])[i],x)).join("")+"</div>";
+h+=`<div class="card">Day score: <b>${score(sel)}</b> pts · ${core(sel)}/12 ${core(sel)==12?"💯 Perfect +3":""}</div>`;
+h+=`<textarea data-i="note" placeholder="📝 Reflection...">${esc(d.note)}</textarea>`;
+return h}
+function vMap(){
+const t=todayNum();
+let h=`<div class="card"><small>Tap a day to open it. Gold = perfect, green = solid day, dark = started.</small></div><div class="grid">`;
+for(let n=1;n<=30;n++){const c=core(n);const cls=c==12?"gold":c>=6?"ok":c>0?"part":"";
+h+=`<div class="cell ${cls} ${n==t?"now":""}" data-a="day" data-v="${n}">${n}<small>${score(n)||""}</small></div>`}
+return h+"</div>"}
+function vScore(){
+const T=total(),s=streak(),i=lvIdx(T),nx=LEVELS[i+1];
+const pct=nx?Math.round((T-LEVELS[i][0])/(nx[0]-LEVELS[i][0])*100):100;
+let perfect=0;for(let n=1;n<=30;n++)if(core(n)==12)perfect++;
+let h=`<div class="card"><b>${LEVELS[i][1]}</b> · ${T} pts<div class="bar"><div style="width:${pct}%"></div></div><small>${nx?"Next: "+nx[1]+" at "+nx[0]+" pts":"Top level reached!"}</small></div>`;
+h+=`<div class="card">🔥 Streak: <b>${s.cur}</b> (best ${s.best})<br>💯 Perfect days: <b>${perfect}</b><br>🛡️ Grace Shield: ${s.sh?"used":"available"}<br><small>A day counts toward your streak with 6+ of 12 checks. Your first missed day is forgiven by the shield.</small></div>`;
+h+=`<div class="card"><b>🏅 Milestones</b>`;
+MILES.forEach(m=>{const un=s.best>=m[0];h+=`<div class="ms ${un?"un":""}">${un?"🏅":"🔒"} Day ${m[0]}: ${m[1]}<input data-r="${m[0]}" placeholder="My reward…" value="${esc(S.rew[m[0]])}"></div>`});
+h+=`</div><div class="card"><b>🎮 Boss challenges</b>`;
+BOSS.forEach((b,k)=>h+=row("boss",k,S.boss[k],b));
+h+=`</div><div class="card"><b>👥 Friend challenge</b><input data-f="name" placeholder="Partner's name" value="${esc(S.fr.name)}"><input data-f="mine" placeholder="My score" value="${esc(S.fr.mine)}"><input data-f="theirs" placeholder="Their score" value="${esc(S.fr.theirs)}"><small>Lower score gives sadaqah 🤲 Compete for consistency, with your intention for Allah alone.</small></div>`;
+h+=`<div class="card"><b>💾 Backup</b><br><small>Progress lives in this browser only. Back up now and then.</small><br><button class="b" data-a="copy">Copy backup</button><button class="b" data-a="restore">Restore</button></div>`;
+return h}
+function vDuas(){
+let h=`<div class="card"><small>Examples to get you started. Check pronunciation with a teacher or trusted source.</small></div>`;
+DUAS.forEach(s=>{h+=`<details><summary>${s[0]}</summary>`;
+s[1].forEach(x=>h+=`<div class="d">${x[0]?`<div class="ar">${x[0]}</div>`:""}<b>${esc(x[1])}</b><br><i>${esc(x[2])}</i></div>`);
+h+="</details>"});
+return h}
+function render(){
+const T=total(),s=streak(),t=todayNum();
+$("#top").innerHTML=`<h1>🌙 Getting Closer to Allah</h1><small>${t<1?"Starts "+fmt(D(1)):t>30?"Journey complete 🏁":"Day "+t+" of 30"}</small><div class="stats"><div><b>${T}</b>points</div><div><b>🔥 ${s.cur}</b>streak</div><div><b>${LEVELS[lvIdx(T)][1]}</b>level</div></div>`;
+$("#main").innerHTML=tab=="today"?vToday():tab=="map"?vMap():tab=="score"?vScore():vDuas();
+document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v==tab))}
+document.addEventListener("click",e=>{
+const el=e.target.closest("[data-a]");if(!el)return;
+const a=el.dataset.a,v=el.dataset.v,n=+v;
+if(a=="tab"){tab=v;window.scrollTo(0,0)}
+else if(a=="day"){sel=n;tab="today";window.scrollTo(0,0)}
+else if(a=="chk"){const d=dk(sel);d.c[n]=d.c[n]?0:1}
+else if(a=="fast"){const d=dk(sel);d.fast=d.fast?0:1}
+else if(a=="fri"){const d=dk(sel);d.fri[n]=d.fri[n]?0:1}
+else if(a=="boss"){S.boss[n]=!S.boss[n]}
+else if(a=="copy"){const j=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(j):Promise.reject()).then(()=>alert("Backup copied. Paste it into a note.")).catch(()=>prompt("Copy this backup:",j));return}
+else if(a=="restore"){const j=prompt("Paste your backup:");if(j){try{S=JSON.parse(j);fix();save();render()}catch(x){alert("That didn't look like a valid backup.")}}return}
+save();render()});
+document.addEventListener("input",e=>{const t=e.target;
+if(t.dataset.i=="note")dk(sel).note=t.value;
+else if(t.dataset.r)S.rew[t.dataset.r]=t.value;
+else if(t.dataset.f)S.fr[t.dataset.f]=t.value;
+else return;save()});
+render();
+</script></body></html>
